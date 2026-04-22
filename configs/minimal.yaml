@@ -1,0 +1,15 @@
+# Minimal config used by the test suite.
+research:
+  max_subtopics: 2
+  results_per_subtopic: 2
+  scrape_top_n: 0
+  language: "en"
+
+llm:
+  provider: "fallback"
+  model: "none"
+
+output:
+  format: "markdown"
+  template: "default"
+  include_sources: true
