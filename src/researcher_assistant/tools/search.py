@@ -27,7 +27,10 @@ class SearchTool(Tool):
     def run(self, query: str) -> list[SearchResult]:  # type: ignore[override]
         log.info("Searching: %s", query)
         try:
-            from duckduckgo_search import DDGS  # type: ignore
+            try:
+                from ddgs import DDGS  # type: ignore
+            except ImportError:
+                from duckduckgo_search import DDGS  # type: ignore
 
             with DDGS() as ddgs:
                 raw = list(
@@ -58,7 +61,7 @@ def _placeholder(query: str, n: int) -> list[SearchResult]:
             url=f"https://example.com/search/{i + 1}",
             snippet=(
                 f"This is an offline placeholder snippet about '{query}'. "
-                "Install duckduckgo-search and enable network access for live results."
+                "Install ddgs and enable network access for live results."
             ),
         )
         for i in range(n)
